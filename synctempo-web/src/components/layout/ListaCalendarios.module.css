@@ -8,7 +8,14 @@
   display: grid;
   grid-template-columns: 1fr auto;
   column-gap: var(--espaco-2);
-  padding: var(--espaco-1) 0;
+  margin: 0 calc(var(--espaco-2) * -1);
+  padding: 6px var(--espaco-2);
+  border-radius: var(--raio-p);
+  transition: background-color var(--transicao);
+}
+
+.item:hover {
+  background: var(--linha);
 }
 
 .marcar {
@@ -37,4 +44,18 @@
   grid-row: 1 / span 2;
   align-self: center;
   font-size: var(--tamanho-p);
+  transition: opacity var(--transicao);
+}
+
+/* Com mouse, "Configurar" aparece ao passar sobre o item; continua no
+   fluxo de tabulação e reaparece ao receber foco. Em toque fica sempre visível. */
+@media (hover: hover) {
+  .configurar {
+    opacity: 0;
+  }
+
+  .item:hover .configurar,
+  .item:focus-within .configurar {
+    opacity: 1;
+  }
 }

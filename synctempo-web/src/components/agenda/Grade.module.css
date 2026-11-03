@@ -16,7 +16,7 @@
   position: sticky;
   top: 0;
   z-index: 3;
-  border-bottom: 1px solid var(--linha);
+  border-bottom: 1px solid var(--linha-forte);
   background: var(--fundo);
 }
 
@@ -32,6 +32,7 @@
 .diaSemana {
   font-size: var(--tamanho-p);
   font-weight: var(--peso-forte);
+  letter-spacing: 0.02em;
   color: var(--texto-secundario);
 }
 
@@ -40,16 +41,23 @@
 }
 
 .numeroDia {
-  min-width: 36px;
-  height: 36px;
+  min-width: 38px;
+  height: 38px;
   padding: 0 var(--espaco-1);
   border: 1px solid transparent;
+  border-radius: 50%;
   background: transparent;
   font-size: var(--tamanho-g);
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--transicao);
 }
 
 .numeroDia:hover {
-  border-color: var(--linha-controle);
+  background: var(--fundo-suave);
+}
+
+.numeroDia[data-hoje='true']:hover {
+  background: var(--destaque-forte);
 }
 
 .numeroDia[data-hoje='true'] {
@@ -98,7 +106,8 @@
 .hora {
   height: var(--altura-hora);
   padding-right: var(--espaco-2);
-  font-size: var(--tamanho-p);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
   line-height: 1;
   color: var(--texto-secundario);
   text-align: right;
@@ -142,7 +151,7 @@ button.celula:focus-visible {
   position: absolute;
   left: -1px;
   right: 0;
-  z-index: 2;
+  z-index: 3;
   height: 2px;
   background: var(--destaque);
   pointer-events: none;
@@ -151,9 +160,10 @@ button.celula:focus-visible {
 .agora::before {
   content: '';
   position: absolute;
-  top: -3px;
-  left: -4px;
-  width: 8px;
-  height: 8px;
+  top: -4px;
+  left: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
   background: var(--destaque);
 }

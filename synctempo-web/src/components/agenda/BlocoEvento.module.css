@@ -1,20 +1,24 @@
-/* A cor do calendário aparece só no filete à esquerda; o texto fica sempre
-   em --texto sobre fundo cinza claro, qualquer que seja a cor escolhida. */
+/* O bloco ganha um tom claro da cor do calendário e um filete cheio à esquerda.
+   O texto fica sempre em --texto: com no máximo 22% da cor sobre branco o fundo
+   continua claro o bastante para qualquer cor escolhida (inclusive preto). */
 
 .bloco,
 .blocoDiaInteiro {
   border: 1px solid var(--fundo);
   border-left: 3px solid var(--cor-calendario);
-  background: var(--fundo-evento);
+  border-radius: var(--raio-p);
+  background: color-mix(in srgb, var(--cor-calendario) 14%, var(--fundo));
+  color: var(--texto);
   font-size: var(--tamanho-p);
   line-height: 1.3;
   text-align: left;
   overflow: hidden;
+  transition: background-color var(--transicao);
 }
 
 .bloco:hover,
 .blocoDiaInteiro:hover {
-  background: var(--linha);
+  background: color-mix(in srgb, var(--cor-calendario) 22%, var(--fundo));
 }
 
 .bloco:focus-visible,
@@ -22,15 +26,19 @@
   outline-offset: 0;
 }
 
+/* Título e horário dividem a linha quando cabem; em blocos curtos o horário
+   quebra para baixo e fica oculto, preservando o título. */
 .bloco {
   position: absolute;
   z-index: 1;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 1px var(--espaco-1) 1px 6px;
+  flex-flow: row wrap;
+  align-content: flex-start;
+  column-gap: 6px;
+  padding: 3px var(--espaco-2) 2px 6px;
 }
 
+.bloco:hover,
 .bloco:focus-visible {
   z-index: 2;
 }
@@ -40,7 +48,7 @@
   width: 100%;
   min-height: 22px;
   align-items: center;
-  padding: 1px var(--espaco-1) 1px 6px;
+  padding: 1px var(--espaco-2) 1px 6px;
 }
 
 .titulo {
@@ -54,7 +62,8 @@
 .horario {
   max-width: 100%;
   overflow: hidden;
-  color: var(--texto-secundario);
+  color: color-mix(in srgb, var(--texto) 78%, var(--cor-calendario));
+  font-variant-numeric: tabular-nums;
   text-overflow: ellipsis;
   white-space: nowrap;
 }

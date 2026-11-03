@@ -11,8 +11,10 @@
   flex-direction: column;
   gap: var(--espaco-1);
   padding: var(--espaco-3) var(--espaco-4);
-  border-left: 3px solid var(--texto);
-  background: var(--fundo-suave);
+  border: 1px solid var(--erro-linha);
+  border-left: 3px solid var(--erro);
+  border-radius: var(--raio-p);
+  background: var(--erro-suave);
 }
 
 .erro > div {

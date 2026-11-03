@@ -1,5 +1,7 @@
 .titulo {
   margin-left: var(--espaco-2);
+  font-weight: var(--peso-normal);
+  letter-spacing: -0.015em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -7,27 +9,32 @@
 
 .visoes {
   display: flex;
+  gap: 2px;
   margin-left: auto;
-}
-
-.visoes button {
-  min-height: 36px;
-  padding: 0 var(--espaco-4);
-  border: 1px solid var(--linha-controle);
-  background: var(--fundo);
-  font-weight: var(--peso-forte);
-}
-
-.visoes button + button {
-  border-left: 0;
-}
-
-.visoes button:hover {
+  padding: 3px;
+  border-radius: var(--raio-m);
   background: var(--fundo-suave);
 }
 
+.visoes button {
+  min-height: 32px;
+  padding: 0 var(--espaco-4);
+  border: 1px solid transparent;
+  border-radius: var(--raio-p);
+  background: transparent;
+  color: var(--texto-secundario);
+  font-weight: var(--peso-forte);
+  transition:
+    background-color var(--transicao),
+    color var(--transicao);
+}
+
+.visoes button:hover {
+  color: var(--texto);
+}
+
 .visoes button[aria-pressed='true'] {
-  border-color: var(--destaque);
-  background: var(--destaque);
-  color: var(--sobre-destaque);
+  border-color: var(--linha);
+  background: var(--fundo);
+  color: var(--texto);
 }

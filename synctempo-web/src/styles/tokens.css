@@ -1,16 +1,31 @@
 :root {
-  /* Paleta: fundo claro, texto quase preto, cinzas para a grade e uma cor de destaque. */
+  /* Paleta: neutros levemente frios, texto quase preto e um verde-petróleo de destaque. */
   --fundo: #ffffff;
-  --fundo-suave: #f4f4f4;
-  --fundo-evento: #ececec;
-  --texto: #111111;
-  --texto-secundario: #5c5c5c; /* 6,9:1 sobre --fundo */
-  --linha: #dddddd; /* divisórias da grade */
-  --linha-controle: #8a8a8a; /* bordas de campos, 3,5:1 sobre --fundo */
+  --fundo-suave: #f3f5f7; /* hover e superfícies secundárias */
+  --fundo-lateral: #f7f8fa; /* coluna lateral e tela de autenticação */
+  --fundo-evento: #eef1f4;
+  --texto: #15191e;
+  --texto-secundario: #555d68; /* 6,9:1 sobre --fundo */
+  --linha: #e3e7ec; /* divisórias da grade */
+  --linha-forte: #d3d9e0;
+  --linha-controle: #868f9a; /* bordas de campos, 3,4:1 sobre --fundo */
   --destaque: #0f6b5c; /* 6,4:1 com --fundo */
-  --destaque-suave: #e3efec;
+  --destaque-forte: #0a5246;
+  --destaque-suave: #e2f0ec;
   --sobre-destaque: #ffffff;
-  --veu: rgb(17 17 17 / 0.45);
+  --veu: rgb(21 25 30 / 0.4);
+  --erro: #b42318; /* 6,1:1 sobre --erro-suave */
+  --erro-linha: #f0c9c4;
+  --erro-suave: #fef3f2;
+
+  /* Cantos: pequenos nos controles, maiores só em superfícies flutuantes. */
+  --raio-p: 6px;
+  --raio-m: 8px;
+  --raio-g: 14px;
+
+  /* Sombra só para o que flutua sobre a página (diálogos). */
+  --sombra-flutuante: 0 1px 2px rgb(21 25 30 / 0.06), 0 12px 32px -8px rgb(21 25 30 / 0.22);
+  --anel-foco: 0 0 0 3px rgb(15 107 92 / 0.22);
 
   /* Tipografia: uma família, três tamanhos, dois pesos. */
   --fonte: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -28,6 +43,14 @@
   --espaco-6: 24px;
   --espaco-8: 32px;
 
+  --transicao: 120ms ease-out;
+
   /* Grade da agenda (a altura da hora vem de ALTURA_HORA em Grade.tsx). */
   --largura-horas: 56px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transicao: 0ms;
+  }
 }

@@ -2,16 +2,26 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 36px;
+  gap: var(--espaco-2);
+  min-height: 38px;
   padding: 0 var(--espaco-4);
   border: 1px solid transparent;
+  border-radius: var(--raio-p);
   font-weight: var(--peso-forte);
   text-decoration: none;
   white-space: nowrap;
+  transition:
+    background-color var(--transicao),
+    border-color var(--transicao),
+    color var(--transicao);
 }
 
 .botao:disabled {
   opacity: 0.55;
+}
+
+.botao:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 .primario {
@@ -21,29 +31,30 @@
 }
 
 .primario:hover:not(:disabled) {
-  background: var(--texto);
-  border-color: var(--texto);
+  background: var(--destaque-forte);
+  border-color: var(--destaque-forte);
 }
 
 .secundario {
-  border-color: var(--linha-controle);
+  border-color: var(--linha-forte);
   background: var(--fundo);
   color: var(--texto);
 }
 
 .secundario:hover:not(:disabled) {
+  border-color: var(--linha-controle);
   background: var(--fundo-suave);
 }
 
 .texto {
-  min-height: 28px;
-  padding: 0 var(--espaco-1);
+  min-height: 30px;
+  padding: 0 var(--espaco-2);
   background: transparent;
   color: var(--destaque);
 }
 
 .texto:hover:not(:disabled) {
-  text-decoration: underline;
+  background: var(--destaque-suave);
 }
 
 .icone {
@@ -54,11 +65,17 @@
   height: 36px;
   padding: 0;
   border: 1px solid transparent;
+  border-radius: 50%;
   background: transparent;
+  color: var(--texto-secundario);
   font-size: var(--tamanho-g);
   line-height: 1;
+  transition:
+    background-color var(--transicao),
+    color var(--transicao);
 }
 
 .icone:hover {
   background: var(--fundo-suave);
+  color: var(--texto);
 }

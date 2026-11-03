@@ -2,8 +2,6 @@
 *::before,
 *::after {
   box-sizing: border-box;
-  border-radius: 0 !important;
-  box-shadow: none !important;
 }
 
 html,
@@ -20,6 +18,9 @@ body {
   line-height: 1.45;
   color: var(--texto);
   background: var(--fundo);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 h1,
@@ -48,6 +49,7 @@ fieldset {
 h1 {
   font-size: var(--tamanho-g);
   font-weight: var(--peso-forte);
+  letter-spacing: -0.01em;
 }
 
 h2,
@@ -84,6 +86,10 @@ a {
   outline-offset: 2px;
 }
 
+::selection {
+  background: var(--destaque-suave);
+}
+
 input[type='text'],
 input[type='email'],
 input[type='password'],
@@ -94,10 +100,38 @@ input[type='search'],
 select,
 textarea {
   width: 100%;
-  min-height: 36px;
+  min-height: 38px;
   padding: var(--espaco-2) var(--espaco-3);
   border: 1px solid var(--linha-controle);
+  border-radius: var(--raio-p);
   background: var(--fundo);
+  transition: border-color var(--transicao), box-shadow var(--transicao);
+}
+
+input[type='text']:hover,
+input[type='email']:hover,
+input[type='password']:hover,
+input[type='url']:hover,
+input[type='date']:hover,
+input[type='time']:hover,
+input[type='search']:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--texto-secundario);
+}
+
+input[type='text']:focus-visible,
+input[type='email']:focus-visible,
+input[type='password']:focus-visible,
+input[type='url']:focus-visible,
+input[type='date']:focus-visible,
+input[type='time']:focus-visible,
+input[type='search']:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 0;
+  border-color: var(--destaque);
+  box-shadow: var(--anel-foco);
 }
 
 textarea {
@@ -116,9 +150,15 @@ input[type='radio'] {
   width: 16px;
   height: 16px;
   margin: 0;
-  border: 1px solid var(--cor-marcador, var(--linha-controle));
+  border: 1.5px solid var(--cor-marcador, var(--linha-controle));
+  border-radius: 4px;
   background-color: var(--fundo);
   cursor: pointer;
+  transition: background-color var(--transicao), border-color var(--transicao);
+}
+
+input[type='radio'] {
+  border-radius: 50%;
 }
 
 input[type='checkbox']:checked {
@@ -137,9 +177,10 @@ input[type='radio']:checked {
 
 input[type='color'] {
   width: 48px;
-  height: 36px;
-  padding: 2px;
+  height: 38px;
+  padding: 3px;
   border: 1px solid var(--linha-controle);
+  border-radius: var(--raio-p);
   background: var(--fundo);
   cursor: pointer;
 }
@@ -150,21 +191,30 @@ input[type='color']::-webkit-color-swatch-wrapper {
 
 input[type='color']::-webkit-color-swatch {
   border: 0;
+  border-radius: 4px;
 }
 
 input[type='color']::-moz-color-swatch {
   border: 0;
+  border-radius: 4px;
 }
 
 dialog {
   padding: 0;
-  border: 1px solid var(--linha-controle);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-g);
   color: var(--texto);
   background: var(--fundo);
+  box-shadow: var(--sombra-flutuante);
 }
 
 dialog::backdrop {
   background: var(--veu);
+}
+
+table,
+time {
+  font-variant-numeric: tabular-nums;
 }
 
 .sr-only {
