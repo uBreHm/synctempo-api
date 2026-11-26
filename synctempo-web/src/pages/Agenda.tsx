@@ -7,9 +7,11 @@ import { Botao, BotaoLink } from '../components/comum/Botao'
 import { Carregando, ErroCarregamento, Vazio } from '../components/comum/Estados'
 import { DetalheEvento } from '../components/eventos/DetalheEvento'
 import { FormularioEvento, type ValoresIniciaisEvento } from '../components/eventos/FormularioEvento'
+import { PainelAssistente } from '../components/ia/PainelAssistente'
 import { AppShell } from '../components/layout/AppShell'
 import { ListaCalendarios } from '../components/layout/ListaCalendarios'
 import { MiniCalendario } from '../components/layout/MiniCalendario'
+import { useConversaAssistente } from '../hooks/useAssistente'
 import { useCalendariosOcultos } from '../hooks/useCalendariosOcultos'
 import { useEventosDosCalendarios } from '../hooks/useEventos'
 import { useParticipacoes } from '../hooks/useParticipacoes'
@@ -24,6 +26,7 @@ import {
   hoje,
   lerLocalDate,
   mesmoDia,
+  minutosDe,
   MINUTOS_NO_DIA,
   paraLocalDate,
 } from '../utils/datas'
@@ -35,6 +38,7 @@ type DialogoAgenda =
   | { tipo: 'novo'; inicial: ValoresIniciaisEvento }
   | { tipo: 'detalhe'; item: EventoNaGrade }
   | { tipo: 'editar'; item: EventoNaGrade }
+  | { tipo: 'assistente' }
   | null
 
 export function Agenda() {
@@ -56,6 +60,7 @@ export function Agenda() {
 
   const [dialogo, setDialogo] = useState<DialogoAgenda>(null)
   const [aviso, setAviso] = useState('')
+  const assistente = useConversaAssistente()
 
   const diasExibidos = new Set(dias.map(paraLocalDate))
   const eventosNaTela: EventoNaGrade[] = visiveis.flatMap((calendario, indice) =>
@@ -119,6 +124,16 @@ export function Agenda() {
       {editaveis.length > 0 && (
         <Botao variante="primario" onClick={criarPeloBotao}>
           Criar evento
+        </Botao>
+      )}
+      {calendarios.length > 0 && (
+        <Botao
+          onClick={() => {
+            setAviso('')
+            setDialogo({ tipo: 'assistente' })
+          }}
+        >
+          Perguntar ao assistente
         </Botao>
       )}
       <MiniCalendario referencia={referencia} diasSelecionados={dias} aoEscolher={(dia) => navegar(dia)} />
@@ -218,6 +233,15 @@ export function Agenda() {
           aoEditar={(item) => setDialogo({ tipo: 'editar', item })}
           aoFechar={() => setDialogo(null)}
           aoExcluido={aoExcluido}
+        />
+      )}
+      {dialogo?.tipo === 'assistente' && (
+        <PainelAssistente
+          conversa={assistente}
+          podeCriar={editaveis.length > 0}
+          // Troca o diálogo do assistente pelo formulário; a conversa continua ao reabrir.
+          aoEscolherHorario={(horario) => abrirNovo(deLocalDate(horario.data), minutosDe(horario.inicio))}
+          aoFechar={() => setDialogo(null)}
         />
       )}
       {dialogo?.tipo === 'editar' && (

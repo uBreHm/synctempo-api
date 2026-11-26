@@ -2,6 +2,7 @@ package br.com.synctempo.domain.repository;
 
 import br.com.synctempo.domain.enums.PapelCalendario;
 import br.com.synctempo.domain.entity.MembroCalendario;
+import java.util.List;
 import java.util.Optional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -26,6 +27,9 @@ public interface MembroCalendarioRepository extends JpaRepository<MembroCalendar
             Pageable pageable);
 
     Page<MembroCalendario> findAllByUsuario_Id(Long usuarioId, Pageable pageable);
+
+    @Query("select m.calendario.id from MembroCalendario m where m.usuario.id = :usuarioId")
+    List<Long> findCalendarioIdsDoUsuario(@Param("usuarioId") Long usuarioId);
 
     Optional<MembroCalendario> findByIdAndCalendario_Id(Long id, Long calendarioId);
 

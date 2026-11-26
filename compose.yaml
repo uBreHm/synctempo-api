@@ -31,6 +31,10 @@ services:
       OPENAPI_ENABLED: ${OPENAPI_ENABLED:-true}
       ADMIN_EMAIL: ${ADMIN_EMAIL:-}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      IA_BASE_URL: ${IA_BASE_URL:-https://api.openai.com/v1}
+      IA_MODEL: ${IA_MODEL:-gpt-4o-mini}
+      IA_LOG: ${IA_LOG:-false}
       TZ: America/Sao_Paulo
     ports:
       - "8080:8080"

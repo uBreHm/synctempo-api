@@ -109,6 +109,33 @@ Todas as rotas abaixo exigem `Authorization: Bearer <token>`. As listas seguem a
 - Eventos recebem `categoriaIds` somente do próprio calendário.
 - Eventos com `visibilidade` `SOMENTE_OCUPADO` aparecem para os demais membros apenas com data, horário e o título "Ocupado"; o criador vê todos os detalhes.
 
+## Assistente de IA (horários livres)
+
+O assistente responde perguntas em linguagem natural, como "quando estou livre amanhã à tarde por 1 hora?". Ele usa a [LangChain4j](https://docs.langchain4j.dev/) 1.4.0 com qualquer modelo compatível com a API da OpenAI.
+
+A IA **não calcula** os horários. Ela interpreta a pergunta e chama ferramentas (`@Tool`) que consultam a agenda real da conta autenticada. O cálculo é feito em Java, em `disponibilidade/CalculadoraDisponibilidade`. As ferramentas respeitam as mesmas permissões da API: usam só os calendários de que a conta participa, e eventos `SOMENTE_OCUPADO` de outras pessoas chegam ao modelo apenas como "Ocupado".
+
+| Método e rota | Regra |
+| --- | --- |
+| `GET /disponibilidade?inicio=&fim=&duracaoMinutos=&horaInicioDia=&horaFimDia=&incluirFimDeSemana=&calendarioIds=` | Intervalos livres sem IA. Padrões: duração de 60 min, expediente das 08:00 às 18:00, sem fim de semana. Período máximo de 31 dias. |
+| `POST /ia/assistente` | Corpo `{"mensagem": "...", "novaConversa": false}`. Devolve `{"resposta": "...", "horarios": [{"data", "inicio", "fim"}]}`. |
+| `DELETE /ia/assistente/conversa` | Apaga a memória da conversa da conta. O assistente guarda as últimas 20 mensagens por usuário, só em memória. |
+
+Regras do cálculo:
+- Um evento de dia inteiro ocupa o dia todo.
+- Eventos que se sobrepõem são unidos.
+- No dia de hoje, a busca começa no próximo múltiplo de 15 minutos.
+
+Configuração (variáveis de ambiente; veja `.env.example`):
+- **Sem `OPENAI_API_KEY`:** a API sobe normalmente e `POST /ia/assistente` responde 503.
+- **OpenAI:** `OPENAI_API_KEY=<chave criada em platform.openai.com>`. O modelo padrão é `gpt-4o-mini` (`IA_MODEL`). Se a conta estiver sem cota (erro 429), a API responde 503 "Limite de uso do provedor de IA excedido".
+- **Groq (plano gratuito):** `OPENAI_API_KEY=gsk_...`, `IA_BASE_URL=https://api.groq.com/openai/v1` e `IA_MODEL=qwen/qwen3.8-27b`. Testado com esse modelo. O plano gratuito limita os tokens por minuto, e cada pergunta gasta cerca de 3 mil, então perguntas em sequência rápida podem receber 503 por limite.
+- **xAI (Grok):** `OPENAI_API_KEY=xai-...`, `IA_BASE_URL=https://api.x.ai/v1` e `IA_MODEL` com um modelo Grok da sua conta.
+- **Ollama, local e gratuito:** `IA_BASE_URL=http://localhost:11434/v1`, `IA_MODEL=llama3.1` e `OPENAI_API_KEY=ollama`. O modelo precisa suportar *tool calling*, como `llama3.1` e `qwen2.5`; o `llama3` não suporta. Dentro do Docker, use `http://host.docker.internal:11434/v1`.
+- **Logs:** `IA_LOG=true` registra as requisições e respostas enviadas ao modelo, incluindo as chamadas de ferramenta.
+
+No front-end, o botão **Perguntar ao assistente**, na lateral da Agenda, abre o chat. Os horários sugeridos viram botões que abrem o formulário de evento já preenchido.
+
 ## Exemplos de request e response
 
 Cadastro e login (`POST /auth/register` e `POST /auth/login`):

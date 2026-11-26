@@ -121,7 +121,7 @@ public class EventoService {
     }
 
     private EventoResponse response(Evento evento) {
-        if (evento.isSomenteOcupado() && !evento.getCriadoPor().getId().equals(autorizacao.usuarioAtualId())) {
+        if (!evento.detalhesVisiveisPara(autorizacao.usuarioAtualId())) {
             return EventoResponse.ocupado(evento);
         }
         return EventoResponse.from(evento);

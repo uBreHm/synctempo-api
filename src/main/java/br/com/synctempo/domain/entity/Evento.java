@@ -119,6 +119,11 @@ public class Evento {
         return visibilidade == Visibilidade.SOMENTE_OCUPADO;
     }
 
+    /** Eventos SOMENTE_OCUPADO só mostram detalhes para quem os criou. */
+    public boolean detalhesVisiveisPara(Long usuarioId) {
+        return !isSomenteOcupado() || criadoPor.getId().equals(usuarioId);
+    }
+
     @PrePersist
     void prepararInclusao() {
         validarHorario();
